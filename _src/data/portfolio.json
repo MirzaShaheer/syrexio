@@ -1,0 +1,34 @@
+{
+  "filters": [
+    {"key": "wp", "label": "WordPress"},
+    {"key": "shop", "label": "Shopify"},
+    {"key": "react", "label": "React · Next.js"},
+    {"key": "ai", "label": "AI products"},
+    {"key": "concept", "label": "Concept redesigns"}
+  ],
+  "featured": ["fourmula", "metroplex", "luxframes", "dishoom", "brainnet", "kith"],
+  "items": [
+    {"id": "aepower", "name": "AE Power", "cat": "wp", "stack": "WordPress", "url": "https://aepower.pk"},
+    {"id": "emergen", "name": "Emergen", "cat": "wp", "stack": "WordPress", "url": "https://emergen.io"},
+    {"id": "brandonut", "name": "Brandonut", "cat": "wp", "stack": "WordPress", "url": "https://brandonut.com"},
+    {"id": "luxframes", "name": "Luxframes", "cat": "shop", "stack": "Shopify", "url": "https://luxframes.com"},
+    {"id": "fireandpine", "name": "Fire & Pine", "cat": "shop", "stack": "Shopify", "url": "https://fireandpine.com"},
+    {"id": "letterart", "name": "LetterArt", "cat": "shop", "stack": "Shopify", "url": "https://letterart.com"},
+    {"id": "metroplex", "name": "Metroplex Customs", "cat": "react", "stack": "React · Next.js", "url": "https://metroplexcustoms.com"},
+    {"id": "discofrog", "name": "Disco Frog Studio", "cat": "react", "stack": "React · Next.js", "url": "https://discofrogstudio.com"},
+    {"id": "brainnet", "name": "Brain.net", "cat": "react", "stack": "React · Next.js", "url": "https://brain.net.pk"},
+    {"id": "fourmula", "name": "Fourmula", "cat": "ai", "stack": "AI product", "url": "https://fourmula.ai"},
+    {"id": "functions", "name": "Functions", "cat": "ai", "stack": "AI product", "url": "https://functions.ai"},
+    {"id": "flownote", "name": "Flownote", "cat": "ai", "stack": "AI product", "url": "https://flownote.ai"},
+    {"id": "kith", "name": "Kith", "cat": "concept", "stack": "Fashion retail", "url": "https://portfolio-seven-orcin-57.vercel.app/kith"},
+    {"id": "dishoom", "name": "Dishoom", "cat": "concept", "stack": "Restaurant", "url": "https://portfolio-seven-orcin-57.vercel.app/dishoom"},
+    {"id": "the-agency", "name": "The Agency", "cat": "concept", "stack": "Real estate", "url": "https://portfolio-seven-orcin-57.vercel.app/the-agency"},
+    {"id": "mccowngordon", "name": "McCownGordon", "cat": "concept", "stack": "Construction", "url": "https://portfolio-seven-orcin-57.vercel.app/mccowngordon"},
+    {"id": "morgan-and-morgan", "name": "Morgan & Morgan", "cat": "concept", "stack": "Law firm", "url": "https://portfolio-seven-orcin-57.vercel.app/morgan-and-morgan"},
+    {"id": "policygenius", "name": "Policygenius", "cat": "concept", "stack": "Insurance", "url": "https://portfolio-seven-orcin-57.vercel.app/policygenius"},
+    {"id": "health-check", "name": "Health Check Medical", "cat": "concept", "stack": "Healthcare", "url": "https://portfolio-seven-orcin-57.vercel.app/health-check"},
+    {"id": "electrified-garage", "name": "Electrified Garage", "cat": "concept", "stack": "EV repair", "url": "https://portfolio-seven-orcin-57.vercel.app/electrified-garage"},
+    {"id": "birds", "name": "Birds Barbershop", "cat": "concept", "stack": "Barbershop", "url": "https://portfolio-seven-orcin-57.vercel.app/birds"},
+    {"id": "avalon", "name": "Avalon Accounting", "cat": "concept", "stack": "Accounting", "url": "https://portfolio-seven-orcin-57.vercel.app/avalon"}
+  ]
+}

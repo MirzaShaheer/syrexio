@@ -1,0 +1,44 @@
+<!--{"title": "Portfolio: Websites, Web Apps & AI Products · Syrexio", "desc": "Live client websites and apps built on WordPress, Shopify, React and AI, plus concept redesigns and the engagement models Syrexio uses to ship them.", "nav": "work", "path": "work.html", "css": ["portfolio"], "js": ["portfolio"], "crumb": "Work"}-->
+<section class="phero">
+  <img class="emb" src="media/emblem.webp" alt="" width="500" height="500">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Work</div>
+    <h1 class="h-xl">Products we <span class="serif grad">ship.</span></h1>
+    <p class="lead">Platforms, apps and AI products designed and engineered by our team. Here's what we build most often, and how long it usually takes.</p>
+  </div>
+</section>
+
+{{portfolio}}
+
+<section class="hs" data-hscroll aria-label="Typical builds">
+  <div class="hs-pin">
+    <div class="wrap hs-head">
+      <div><span class="eyebrow">Blueprints</span><h2 class="h-l">Typical builds.</h2></div>
+      <div class="hs-count mono"><span data-hs-i>01</span> / 06</div>
+    </div>
+    <div class="hs-track">
+{{> blueprints-items}}
+{{> blueprints-more}}
+      <a class="hs-end" href="contact.html#brief" data-cursor="Start">
+        <span class="mono">Your product</span><b>Not on the list?</b><span>Tell us what you're building {{icon:arrow}}</span>
+      </a>
+    </div>
+    <div class="wrap"><div class="hs-bar" aria-hidden="true"><i></i></div></div>
+  </div>
+</section>
+
+{{cases}}
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div class="rv"><span class="eyebrow">Engagement models</span><h2 class="h-l">Three ways <span class="serif grad">to work together.</span></h2></div><span class="idx rv">(02)</span></div>
+    <div class="grid g3" data-stagger>
+      <div class="card model spot"><div class="meta">For defined scope</div><h3>Fixed-scope build</h3><p class="for">A clear product with known requirements, delivered to an agreed scope and timeline.</p><ul class="checks"><li>Written scope and estimate</li><li>Milestone-based delivery</li><li>Demo at every sprint</li><li>Handover pack at launch</li></ul><a class="btn btn-g btn-block" href="contact.html#brief">Discuss a build</a></div>
+      <div class="card model feat spot"><span class="badge">Most chosen</span><div class="meta">For new products</div><h3>Phased build, MVP first</h3><p class="for">Discovery and a lean MVP you can put in front of customers, then planned phases as you learn.</p><ul class="checks"><li>Discovery and phased roadmap</li><li>Clickable prototype early</li><li>Launch-ready MVP</li><li>Iterate on real usage</li></ul><a class="btn btn-p btn-block mag" href="contact.html#brief">Plan your MVP {{icon:arrow}}</a></div>
+      <div class="card model spot"><div class="meta">For ongoing work</div><h3>Dedicated product team</h3><p class="for">A cross-functional team working as an extension of yours on a continuous roadmap.</p><ul class="checks"><li>Product, design and engineering</li><li>Shared rituals and tooling</li><li>Flexible capacity</li><li>Direct access to builders</li></ul><a class="btn btn-g btn-block" href="contact.html#brief">Build a team</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">{{> commitments}}</div></section>
+{{> cta}}

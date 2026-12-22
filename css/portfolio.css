@@ -1,0 +1,61 @@
+/* Portfolio: filterable grid of framed live sites */
+.pf-total{display:flex;align-items:baseline;gap:8px;font-family:var(--f-m);color:var(--mu2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.pf-total b{font-family:var(--f-s);font-size:clamp(34px,4vw,52px);font-weight:500;color:var(--tx);letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+
+.pf-filters{position:relative;display:flex;flex-wrap:wrap;gap:4px;padding:5px;margin-bottom:clamp(28px,4vw,44px);width:max-content;max-width:100%;border:1px solid var(--line);border-radius:999px;background:rgba(8,17,27,.55)}
+.pf-f{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--mu);font:500 14px/1 var(--f-d);cursor:pointer;transition:color .3s var(--ease)}
+.pf-f sup{font-family:var(--f-m);font-size:10.5px;color:var(--mu2);transition:color .3s}
+.pf-f:hover{color:var(--tx)}
+.pf-f[aria-pressed="true"]{color:#04080c}
+.pf-f[aria-pressed="true"] sup{color:rgba(4,8,12,.6)}
+.pf-f:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.pf-ind{position:absolute;z-index:0;top:5px;left:0;height:40px;width:0;border-radius:999px;background:var(--grad);box-shadow:0 0 24px rgba(79,156,255,.35);transition:transform .55s var(--ease),width .55s var(--ease);pointer-events:none}
+
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,30px)}
+.pf-card{--mx:50%;--my:0%;display:block;color:inherit;text-decoration:none;outline:none}
+.pf-card.out{display:none}
+.pf-card.in{animation:pf-in .6s var(--ease) both;animation-delay:calc(var(--d,0)*45ms)}
+@keyframes pf-in{from{opacity:0;transform:translateY(18px) scale(.98)}}
+
+.pf-screen{position:relative;border-radius:14px;border:1px solid var(--line);background:var(--bg2);overflow:hidden;transition:border-color .4s,transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pf-screen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(143,208,255,.16),transparent 45%);opacity:0;transition:opacity .4s}
+.pf-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-bottom:1px solid var(--line);background:rgba(4,8,12,.6)}
+.pf-bar i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.pf-bar span{margin-left:8px;font-family:var(--f-m);font-size:10.5px;letter-spacing:.04em;color:var(--mu2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-shot{position:relative;aspect-ratio:2/1;overflow:hidden;background:var(--bg3)}
+.pf-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform 1.1s var(--ease),filter .5s;filter:saturate(.88) brightness(.92)}
+/* scan line that sweeps once on hover */
+.pf-shot::after{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;background:linear-gradient(180deg,transparent,rgba(143,208,255,.12) 85%,rgba(143,208,255,.5));opacity:0;pointer-events:none}
+
+.pf-meta{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:12px;row-gap:4px;padding:16px 4px 0}
+.pf-n{font-family:var(--f-m);font-size:11px;color:var(--mu2);letter-spacing:.06em}
+.pf-meta h3{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.pf-tag{grid-column:2;font-family:var(--f-m);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu2)}
+.pf-go{grid-column:3;grid-row:1;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .45s var(--ease),color .3s}
+
+.pf-card:hover .pf-screen,.pf-card:focus-visible .pf-screen{border-color:rgba(143,208,255,.42);transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(20,88,200,.55)}
+.pf-card:hover .pf-screen::after{opacity:1}
+.pf-card:hover .pf-shot img,.pf-card:focus-visible .pf-shot img{transform:scale(1.045);filter:none}
+.pf-card:hover .pf-shot::after{animation:pf-scan 1.2s var(--ease) both}
+.pf-card:hover .pf-go,.pf-card:focus-visible .pf-go{opacity:1;transform:none;color:var(--ice)}
+.pf-card:focus-visible .pf-screen{outline:2px solid var(--ice);outline-offset:3px}
+@keyframes pf-scan{0%{opacity:1;top:-30%}100%{opacity:0;top:100%}}
+
+.pf-note{margin-top:clamp(28px,4vw,44px);font-size:13px;color:var(--mu2);max-width:640px}
+
+@media (max-width:1024px){.pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .pf-grid{grid-template-columns:1fr}
+  .pf-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:999px;width:100%}
+  .pf-filters::-webkit-scrollbar{display:none}
+  .pf-f{flex:none;padding:0 14px}
+  .pf-go{opacity:1;transform:none}
+  .pf-total{display:none}
+}
+@media (hover:none){.pf-go{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pf-card.in,.pf-card:hover .pf-shot::after{animation:none}.pf-shot img,.pf-screen,.pf-ind{transition:none}}
+
+[data-theme=light] .pf-filters{background:rgba(255,255,255,.7)}
+[data-theme=light] .pf-bar{background:rgba(255,255,255,.75)}
+[data-theme=light] .pf-f[aria-pressed="true"]{color:#fff}
+[data-theme=light] .pf-f[aria-pressed="true"] sup{color:rgba(255,255,255,.75)}

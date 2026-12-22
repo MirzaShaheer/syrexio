@@ -1,0 +1,30 @@
+{
+  "_how": "Copy this file to <slug>.json (no leading underscore) and replace every field with a real project. Real files are listed on the Work page and built as case-<slug>.html. Images go in media/cases/. Delete results you can't back with numbers.",
+  "title": "[Project title, e.g. A self-serve portal that cut support tickets]",
+  "client": "[Client name]",
+  "industry": "[Industry]",
+  "year": "[Year]",
+  "duration": "[Duration, e.g. 6 weeks]",
+  "services": ["Product design", "Web app", "AI integration"],
+  "summary": "[One or two sentences: who the client is, what you built and what changed.]",
+  "cover": "",
+  "challenge": "[What was broken or missing before. Who felt it, and what it cost them.]",
+  "approach": [
+    { "title": "Discovery", "text": "[What you learned from users and data, and what you decided to build first.]" },
+    { "title": "Prototype", "text": "[What you tested, with whom, and what changed as a result.]" },
+    { "title": "Build", "text": "[How it was engineered: architecture, integrations, quality.]" },
+    { "title": "Launch", "text": "[How it rolled out and what happened in the first weeks.]" }
+  ],
+  "solution": "[What the finished product does, in plain words.]",
+  "gallery": [
+    { "src": "", "alt": "", "caption": "[Screenshot caption]" },
+    { "src": "", "alt": "", "caption": "[Screenshot caption]" }
+  ],
+  "results": [
+    { "value": "[−00%]", "label": "[Metric]", "note": "[How it was measured]" },
+    { "value": "[00×]", "label": "[Metric]", "note": "[How it was measured]" },
+    { "value": "[00 days]", "label": "[Metric]", "note": "[How it was measured]" }
+  ],
+  "stack": ["Next.js", "PostgreSQL", "OpenAI"],
+  "quote": { "text": "[A real quote from the client, with permission.]", "name": "[Name]", "role": "[Role, Company]" }
+}

@@ -1,0 +1,95 @@
+<div class="brief" id="brief">
+  <div class="brief-side rv">
+    <span class="eyebrow">Project brief</span>
+    <h2 class="h-l" style="margin:22px 0">Tell us where you're <span class="serif grad">headed.</span></h2>
+    <p class="lead">A few lines is enough. We read every brief and come back with a clear path, a realistic timeline and the team to get you there.</p>
+    <div class="contact-list">
+      <a href="mailto:hello@syrexio.com"><span>Email</span>hello@syrexio.com</a>
+      <div><span>Reply</span>Next steps, from an engineer</div>
+      <div><span>Ownership</span>Your code, from the first commit</div>
+      <a href="audit.html"><span>Not ready?</span>Run a free site audit →</a>
+    </div>
+  </div>
+  <div class="card form rv" style="--d:.1s">
+    <form data-brief novalidate>
+      <div class="steps-nav" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="hp" aria-hidden="true"><input type="text" name="website_url" tabindex="-1" autocomplete="off"></div>
+
+      <fieldset class="fstep" style="border:0;padding:0;margin:0">
+        <legend class="sr-only">Step 1 of 3: what you need</legend>
+        <h3>What do you need?</h3>
+        <p>Pick everything that applies. Not sure is a perfectly good answer.</p>
+        <div class="opts" data-need-req style="margin-bottom:26px">
+          <div class="opt"><input type="checkbox" name="need" id="n1" value="web"><label for="n1">Custom web development</label></div>
+          <div class="opt"><input type="checkbox" name="need" id="n2" value="app"><label for="n2">Web or mobile app</label></div>
+          <div class="opt"><input type="checkbox" name="need" id="n3" value="ai"><label for="n3">AI integration &amp; automation</label></div>
+          <div class="opt"><input type="checkbox" name="need" id="n4" value="saas"><label for="n4">SaaS / digital product</label></div>
+          <div class="opt"><input type="checkbox" name="need" id="n5" value="design"><label for="n5">UI/UX &amp; product design</label></div>
+          <div class="opt"><input type="checkbox" name="need" id="n6" value="cloud"><label for="n6">Cloud &amp; technical consulting</label></div>
+          <div class="opt"><input type="checkbox" name="need" id="n7" value="unsure"><label for="n7">Not sure yet</label></div>
+        </div>
+        <div class="fld">
+          <label for="b-stage">Where is the project today?</label>
+          <select id="b-stage" name="stage">
+            <option>Just an idea</option><option>Validated, ready to build</option><option>Have designs</option><option>Live product that needs work</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="fstep" style="border:0;padding:0;margin:0">
+        <legend class="sr-only">Step 2 of 3: scope</legend>
+        <h3>Scope and timing</h3>
+        <p>Ballparks help us shape the right proposal. Nothing here is a commitment.</p>
+        <div class="frow">
+          <div class="fld">
+            <label for="b-budget">Budget range</label>
+            <select id="b-budget" name="budget">
+              <option value="">Select a range</option><option>Under $10k</option><option>$10k – $25k</option><option>$25k – $50k</option><option>$50k – $100k</option><option>$100k+</option><option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="b-time">Timeline</label>
+            <select id="b-time" name="timeline">
+              <option value="">Select a timeline</option><option>As soon as possible</option><option>Within 1 month</option><option>1 – 3 months</option><option>3 – 6 months</option><option>Flexible</option>
+            </select>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="b-details">Project details</label>
+          <textarea id="b-details" name="details" required placeholder="What are you building, who is it for, and what would success look like?"></textarea>
+          <span class="em">A sentence or two helps us reply with something useful.</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="fstep" style="border:0;padding:0;margin:0">
+        <legend class="sr-only">Step 3 of 3: your details</legend>
+        <h3>Where should we reply?</h3>
+        <p>We reply with next steps, not a sales sequence.</p>
+        <div class="frow">
+          <div class="fld"><label for="b-name">Your name</label><input id="b-name" name="name" required autocomplete="name"><span class="em">Please add your name.</span></div>
+          <div class="fld"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" required autocomplete="email"><span class="em">Please enter a valid email.</span></div>
+        </div>
+        <div class="frow">
+          <div class="fld"><label for="b-co">Company <i>(optional)</i></label><input id="b-co" name="company" autocomplete="organization"></div>
+          <div class="fld"><label for="b-ph">Phone <i>(optional)</i></label><input id="b-ph" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="fld">
+          <label for="b-src">How did you hear about us? <i>(optional)</i></label>
+          <select id="b-src" name="source"><option value="">Select</option><option>Google search</option><option>LinkedIn</option><option>Referral</option><option>Social media</option><option>Other</option></select>
+        </div>
+        <label class="consent"><input type="checkbox" required> I agree to Syrexio contacting me about this project. See our <a href="privacy.html">privacy policy</a>.</label>
+      </fieldset>
+
+      <div class="fnav">
+        <button class="back" type="button" hidden>← Back</button>
+        <button class="btn btn-p mag" type="submit" data-next><span>Continue</span>{{icon:arrow}}</button>
+      </div>
+    </form>
+    <div class="form-done" role="status">
+      <div class="tick">{{icon:check}}</div>
+      <h3>Brief received.</h3>
+      <p data-done-msg></p>
+      <div class="summary"></div>
+    </div>
+  </div>
+</div>
