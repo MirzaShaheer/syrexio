@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": "22.x"
   },
   "scripts": {
     "build:site": "python _src/build.py",
-    "start": "node server.mjs"
+    "dev": "node server.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0"
