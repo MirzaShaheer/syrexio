@@ -130,11 +130,11 @@
     const SEG = 22, ROT = [-84.6, 5.4, 95.4, 185.4], SC = ['#6ef0ff', '#4f9cff', '#9a6bff', '#ff7ae0'];
     const NAMES = lbls.map(l => l.textContent), tip = $('.tip', story), lab = pct;
     // Auto-plays once the section is on screen: no long scroll needed. Pauses when scrolled away, resumes on return.
-    const STEP = 3; // seconds per stage
+    const STEP = 2.2; // seconds per stage
     // hold the idle auto-scroll (js/boot.js) at this section until every stage has played, plus a beat to read the last one
     const holds = innerWidth > 1100 && !reduce;
     if (holds) story.dataset.autoscrollHold = 'true';
-    const release = () => setTimeout(() => { story.dataset.autoscrollHold = 'false'; }, 1200);
+    const release = () => setTimeout(() => { story.dataset.autoscrollHold = 'false'; }, 700);
     let prog = 0, playing = false, lastT = 0;
     const upd = () => {
       if (innerWidth <= 1100) { segs.forEach(s => { s.setAttribute('stroke-dasharray', SEG + ' 100'); s.classList.remove('off'); }); if (tip) tip.classList.add('off'); $$('.w', story).forEach(w => w.classList.add('lit')); nodes.forEach(n => n.classList.add('on')); lbls.forEach(l => l.classList.add('on')); return; }
