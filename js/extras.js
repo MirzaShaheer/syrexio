@@ -1,8 +1,8 @@
-/* Syrexio — extras: cursor, horizontal gallery, case-study motion, booking, Ask Syrexio */
+
 (() => {
   'use strict';
   const CONFIG = {
-    // Cal.com booking link, e.g. 'syrexio/intro-call'. Empty = the button emails you instead.
+
     calLink: '',
     chatEndpoint: '/api/chat',
   };
@@ -19,12 +19,10 @@
     del(k) { try { sessionStorage.removeItem(k); } catch {} },
   };
 
-  /* ---------- logo cursor: the glass S replaces the arrow (mouse/trackpad only) ----------
-     Sits exactly on the pointer, turns slowly, grows and glows over anything clickable, spins once on click.
-     Over text fields it hides and the normal text cursor shows. */
+  
   if (fine) {
     const cur = document.createElement('div'); cur.className = 'cur-s'; cur.setAttribute('aria-hidden', 'true');
-    // essentials inline too, so the cursor still shows if an older stylesheet is cached
+
     Object.assign(cur.style, { position: 'fixed', left: '0', top: '0', zIndex: '300', width: '18px', height: '18px', pointerEvents: 'none',
       background: 'url(media/logo-cursor.png) center/contain no-repeat' });
     document.body.appendChild(cur);
@@ -54,7 +52,7 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } });
   }
 
-  /* ---------- horizontal gallery ---------- */
+  
   const hs = $('[data-hscroll]');
   if (hs) {
     const pin = $('.hs-pin', hs), track = $('.hs-track', hs), bar = $('.hs-bar', hs), num = $('[data-hs-i]', hs);
@@ -82,7 +80,7 @@
     size();
   }
 
-  /* ---------- case study motion ---------- */
+  
   $$('[data-words]').forEach(el => {
     const words = el.textContent.trim().split(/\s+/);
     el.innerHTML = words.map(w => `<span class="w">${w.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' ');
@@ -112,7 +110,7 @@
     addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
   }
 
-  /* ---------- booking ---------- */
+  
   $$('[data-book]').forEach(box => {
     const btn = $('[data-book-open]', box), frame = $('.book-frame', box);
     if (!CONFIG.calLink || !btn || !frame) return;
@@ -132,7 +130,7 @@
     btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
 
-  /* ---------- brief hand-off from the assistant ---------- */
+  
   const applyBrief = (b) => {
     const f = $('[data-brief]'); if (!f || !b) return false;
     (b.needs || []).forEach(v => { const c = f.querySelector(`input[name="need"][value="${v}"]`); if (c) c.checked = true; });
@@ -147,11 +145,11 @@
   };
   const pending = ss.get('syx-chatbrief');
   if (pending && $('[data-brief]')) {
-    // wait a tick so main.js has wired the form (and applied any scoper prefill) first
+
     setTimeout(() => { applyBrief(pending); ss.del('syx-chatbrief'); }, 60);
   }
 
-  /* ---------- Ask Syrexio ---------- */
+  
   const chatLog = ss.get('syx-chat') || [];
   const startChat = () => {
     document.body.classList.add('has-ask');

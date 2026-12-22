@@ -1,7 +1,6 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Pointer glow on each screen
   document.querySelectorAll('.pf-card').forEach(c => {
     const s = c.querySelector('.pf-screen');
     c.addEventListener('pointermove', e => {

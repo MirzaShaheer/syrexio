@@ -1,9 +1,6 @@
-/* =========================================================
-   Syrexio — extras: theme switch, cursor, page transitions,
-   horizontal gallery, booking, assistant, case studies, voices
-   ========================================================= */
 
-/* ---------- page transitions (cross-document view transitions; harmless where unsupported) ---------- */
+
+
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:vt-out .35s cubic-bezier(.7,0,.84,0) both}
 ::view-transition-new(root){animation:vt-in .6s cubic-bezier(.16,1,.3,1) both}
@@ -13,7 +10,7 @@
 ::view-transition-old(hdr),::view-transition-new(hdr){animation:none}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 
-/* ---------- theme switch ---------- */
+
 .theme-tg{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--mu);transition:color .3s,border-color .3s,transform .5s var(--ease)}
 .theme-tg:hover{color:var(--ice);border-color:var(--ice)}
 .theme-tg svg{width:19px;height:19px;overflow:visible}
@@ -23,7 +20,7 @@
 [data-theme=light] .theme-tg .moon{opacity:0}
 .theme-tg.spin{transform:rotate(180deg)}
 
-/* ---------- light theme ---------- */
+
 [data-theme=light]{
   --bg:#f5f8fc; --bg2:#ffffff; --bg3:#eef3f9; --bg4:#e4ecf6;
   --line:rgba(20,50,100,.11); --line2:rgba(20,50,100,.2);
@@ -67,13 +64,13 @@
     radial-gradient(2.4px 2.4px at 78% 22%,rgba(255,255,255,var(--tw)) 60%,transparent 62%),
     radial-gradient(1.5px 1.5px at 30% 88%,rgba(255,255,255,calc(1.2 - var(--tw))) 60%,transparent 62%),
     linear-gradient(100deg,#0a8fb8 0%,#1458c8 14%,#6a3fe0 28%,#c2338f 40%,#6a3fe0 52%,#1458c8 64%,#0a8fb8 78%,#5a3fd0 90%,#0a8fb8 100%)}
-/* product mock-ups, terminals and the scan stage stay dark, like real screens */
+
 [data-theme=light] .audit-stage,[data-theme=light] .mock,[data-theme=light] .phone,[data-theme=light] .term{--bg:#04080c;--bg2:#08111b;--bg3:#0c1724;--bg4:#112033;--accent:#4f9cff;--el:#3b8cff;--tx:#e8eff8;--mu:#97a6be;--mu2:#5d6c84;--line:rgba(150,190,240,.12);--line2:rgba(150,190,240,.24);--ice:#8fd0ff;color:var(--tx)}
 [data-theme=light] .bp-vis{background:linear-gradient(180deg,#0c1724,#08111b)}
 [data-theme=light] .emblem-stage,[data-theme=light] .cta-band .em{filter:none}
 html.theming *,html.theming *::before,html.theming *::after{transition:background-color .45s,border-color .45s,color .45s !important}
 
-/* ---------- logo cursor (mouse/trackpad only, added by js) ---------- */
+
 html.has-cur,html.has-cur *{cursor:none!important}
 html.has-cur input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]),html.has-cur textarea,html.has-cur [contenteditable=true]{cursor:text!important}
 .cur-s{position:fixed;left:0;top:0;z-index:300;width:18px;height:18px;pointer-events:none;transform:translate3d(-100px,-100px,0);will-change:transform;
@@ -84,7 +81,7 @@ html.has-cur input:not([type=button]):not([type=submit]):not([type=checkbox]):no
 [data-theme=light] .cur-s{filter:drop-shadow(0 1px 2px rgba(10,30,80,.45))}
 [data-theme=light] .cur-s.hov{filter:drop-shadow(0 0 6px rgba(20,88,200,.6))}
 
-/* ---------- horizontal gallery (work page) ---------- */
+
 .hs{position:relative;padding:clamp(70px,9vw,120px) 0 0}
 .hs-pin{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:34px;overflow:hidden;padding:calc(var(--hdr) + 10px) 0 40px}
 .hs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
@@ -108,7 +105,7 @@ html.has-cur input:not([type=button]):not([type=submit]):not([type=checkbox]):no
   .hs-track>*{scroll-snap-align:start}
 }
 
-/* ---------- booking ---------- */
+
 .book{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);padding:28px 30px;display:grid;grid-template-columns:1fr auto;gap:18px 30px;align-items:center;background:linear-gradient(100deg,rgba(59,140,255,.07),transparent 60%)}
 .book h3{margin:12px 0 6px;font-size:24px;letter-spacing:-.02em}
 .book p{margin:0;color:var(--mu)}
@@ -117,7 +114,7 @@ html.has-cur input:not([type=button]):not([type=submit]):not([type=checkbox]):no
 .book-frame iframe{display:block;width:100%;height:680px;border:0}
 @media (max-width:760px){.book{grid-template-columns:1fr;padding:24px}.book-frame iframe{height:760px}}
 
-/* ---------- Ask Syrexio assistant ---------- */
+
 .ask-btn{position:fixed;right:24px;bottom:24px;z-index:85;display:flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 8px;border-radius:999px;border:1px solid rgba(143,208,255,.35);background:rgba(8,17,27,.88);backdrop-filter:blur(14px);color:#e8eff8;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 20px 50px -18px rgba(0,0,0,.8),0 0 0 6px rgba(79,156,255,.06);transition:transform .5s var(--ease),opacity .4s,border-color .3s}
 .ask-btn:hover{border-color:var(--ice)}
 .ask-btn img{width:36px;height:36px;border-radius:50%}
@@ -163,7 +160,7 @@ html.has-cur input:not([type=button]):not([type=submit]):not([type=checkbox]):no
   .ask{right:8px;left:8px;bottom:8px;width:auto;height:calc(100dvh - 16px)}
 }
 
-/* ---------- case studies ---------- */
+
 .cs-hero{padding:calc(var(--hdr) + clamp(50px,8vw,100px)) 0 0}
 .cs-title{max-width:16ch}
 .cs-sample{margin-bottom:26px;padding:12px 16px;border-radius:12px;border:1px dashed var(--warn);color:var(--warn);font:500 13px/1.5 var(--f-m)}
@@ -209,7 +206,7 @@ html.has-cur input:not([type=button]):not([type=submit]):not([type=checkbox]):no
 .cs-body p{margin:0;color:var(--mu)}
 @media (max-width:900px){.cs-split,.cs-grid,.cs-gallery{grid-template-columns:1fr}.cs-side{position:static}.cs-prog{display:none}.cs-meta{grid-template-columns:1fr 1fr}}
 
-/* ---------- client voices ---------- */
+
 .tm{margin:0;display:flex;flex-direction:column;gap:22px}
 .tm video{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#000}
 .tm blockquote{margin:0;font-size:18px;line-height:1.55;flex:1}
@@ -219,10 +216,10 @@ html.has-cur input:not([type=button]):not([type=submit]):not([type=checkbox]):no
 .tm figcaption b{display:block;color:var(--tx)}
 [data-theme=light] .audit-stage :is(.card,.stats,.chip,.btn-g,.audit-perks){background:rgba(255,255,255,.07);box-shadow:none}
 [data-theme=light] .audit-stage .audit-form{background:rgba(18,24,70,.72)}
-/* keep the scan panel's lighter label colours in light theme too */
+
 [data-theme=light] .audit-stage{--mu:#b9c3e6;--mu2:#97a2cc;--line:rgba(190,205,255,.16);--line2:rgba(190,205,255,.26)}
 [data-theme=light] .audit-stage .term{--mu:#b9c3e6;--mu2:#97a2cc}
-/* the section around the panel uses a dark inline fade meant for the dark theme */
+
 [data-theme=light] #audit{background:none!important}
 [data-theme=light] .audit-stage .serif.grad{background-image:
     linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),
@@ -234,7 +231,7 @@ html.has-cur input:not([type=button]):not([type=submit]):not([type=checkbox]):no
 .cs-stats{grid-template-columns:repeat(var(--n,3),1fr)}
 @media (max-width:760px){.cs-stats{grid-template-columns:1fr}}
 
-/* ---------- intro loader ---------- */
+
 .pre{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s;animation:pre-fail .5s 6s forwards}
 .pre-in{display:flex;flex-direction:column;align-items:center;gap:16px;transition:transform .7s var(--ease),opacity .5s}
 .pre img{width:64px;height:64px;animation:pre-spin 2.4s cubic-bezier(.45,0,.55,1) infinite}
@@ -248,7 +245,7 @@ html.has-cur input:not([type=button]):not([type=submit]):not([type=checkbox]):no
 @keyframes pre-fail{to{opacity:0;visibility:hidden}}
 html:not(.ready) body{overflow:hidden}
 
-/* ---------- auto-scroll indicator ---------- */
+
 .autoscroll-pill{position:fixed;left:24px;bottom:24px;z-index:84;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(8,17,27,.88);color:#c9d6e8;font:500 12px/1 var(--f-m);letter-spacing:.08em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .4s,transform .5s var(--ease),visibility .4s}
 .autoscroll-pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
 .autoscroll-pill b{font-weight:500;color:#8fd0ff}
@@ -257,7 +254,7 @@ html:not(.ready) body{overflow:hidden}
 [data-theme=light] .autoscroll-pill b{color:var(--ice)}
 @media (max-width:760px){.autoscroll-pill{left:16px;bottom:86px;height:36px}.autoscroll-pill span{display:none}}
 
-/* ---------- paint budget: pause decorative animations that are off screen ---------- */
+
 .serif.grad:not(.inview),.marquee:not(.inview) .marquee-track{animation-play-state:paused}
 .tm-next{display:flex;flex-direction:column;justify-content:space-between;gap:28px;text-decoration:none;color:inherit;border-style:dashed;border-color:var(--line2);background:transparent;transition:border-color .3s,background .3s}
 .tm-next .mono{font-family:var(--f-m);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ice)}
@@ -266,3 +263,4 @@ html:not(.ready) body{overflow:hidden}
 .tm-next:hover{border-color:rgba(143,208,255,.5);background:rgba(79,156,255,.06)}
 .tm-next:hover .tm-go{color:var(--ice);gap:14px}
 .tm-go svg{width:16px;height:16px;flex:none}
+.tm figcaption img{box-shadow:0 0 0 1px var(--line2)}

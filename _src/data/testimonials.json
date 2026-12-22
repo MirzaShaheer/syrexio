@@ -5,31 +5,36 @@
       "draft": true,
       "quote": "Our new store finally looks as premium as our frames. Product pages load fast, the collections are easy to browse, and customers noticed the difference right away.",
       "name": "Luxframes",
-      "role": "Shopify store"
+      "role": "Shopify store",
+      "photo": "media/clients/luxframes.webp"
     },
     {
       "draft": true,
       "quote": "They took a catalogue of hundreds of pieces and made it feel simple to shop. The design fits our brand perfectly and we can manage everything ourselves.",
       "name": "Fire & Pine",
-      "role": "Shopify store"
+      "role": "Shopify store",
+      "photo": "media/clients/fireandpine.webp"
     },
     {
       "draft": true,
       "quote": "Communication was excellent from day one. Every question got a quick answer, every change was handled carefully, and the finished store exceeded what we pictured.",
       "name": "LetterArt",
-      "role": "Shopify store"
+      "role": "Shopify store",
+      "photo": "media/clients/letterart.webp"
     },
     {
       "draft": true,
       "quote": "As a design agency we are hard to impress. Syrexio understood our brand instantly and built a site that shows our work the way it deserves to be seen.",
       "name": "Brandonut",
-      "role": "WordPress website"
+      "role": "WordPress website",
+      "photo": "media/clients/brandonut.webp"
     },
     {
       "draft": true,
       "quote": "Delivered on time, exactly to spec, and easy for our team to update. It felt like working with an extension of our own team rather than an outside vendor.",
       "name": "Emergen",
-      "role": "WordPress website"
+      "role": "WordPress website",
+      "photo": "media/clients/emergen.webp"
     }
   ]
 }

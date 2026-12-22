@@ -1,6 +1,3 @@
-/* =========================================================
-   Hero v2 — particle emblem, pinned story, statement, time-on-site
-   ========================================================= */
 (() => {
   'use strict';
   const $ = (s, c = document) => c.querySelector(s);
@@ -9,7 +6,6 @@
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
 
-  /* ---------- particle emblem ---------- */
   const hero = $('.h2'), cv = $('.h2-canvas');
   if (hero && cv) {
     const ctx = cv.getContext('2d');
@@ -37,7 +33,7 @@
         const rx = x / S - .5, ry = y / S - .5;
         if (lum > 62 && b > 70 && rx * rx + ry * ry < .2) pts.push([rx, ry, r, g, b, lum]);
       }
-      // random subset
+
       for (let i = pts.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
       return pts.slice(0, COUNT);
     };
@@ -115,7 +111,6 @@
     img.onload = () => { resize(); build(); requestAnimationFrame(frame); };
   }
 
-  /* ---------- pinned story ---------- */
   const story = $('[data-story]');
   if (story) {
     const panels = $$('.panel', story), segs = $$('.seg', story), nodes = $$('.node', story), lbls = $$('.lbl', story);
@@ -129,9 +124,9 @@
     const N = panels.length;
     const SEG = 22, ROT = [-84.6, 5.4, 95.4, 185.4], SC = ['#6ef0ff', '#4f9cff', '#9a6bff', '#ff7ae0'];
     const NAMES = lbls.map(l => l.textContent), tip = $('.tip', story), lab = pct;
-    // Auto-plays once the section is on screen: no long scroll needed. Pauses when scrolled away, resumes on return.
-    const STEP = 2.2; // seconds per stage
-    // hold the idle auto-scroll (js/boot.js) at this section until every stage has played, plus a beat to read the last one
+
+    const STEP = 2.2;
+
     const holds = innerWidth > 1100 && !reduce;
     if (holds) story.dataset.autoscrollHold = 'true';
     const release = () => setTimeout(() => { story.dataset.autoscrollHold = 'false'; }, 700);
@@ -140,7 +135,7 @@
       if (innerWidth <= 1100) { segs.forEach(s => { s.setAttribute('stroke-dasharray', SEG + ' 100'); s.classList.remove('off'); }); if (tip) tip.classList.add('off'); $$('.w', story).forEach(w => w.classList.add('lit')); nodes.forEach(n => n.classList.add('on')); lbls.forEach(l => l.classList.add('on')); return; }
       let p = reduce ? Math.min(1, Math.ceil(prog * N - 1e-6) / N) : prog;
       const cur = Math.min(N - 1, Math.floor(p * N));
-      // the arc sweeps in during the first ~45% of each stage, then holds while the text finishes
+
       const raw = p;
       p = p >= 1 ? 1 : (cur + ease(clamp((raw * N - cur) / .45))) / N;
       panels.forEach((pn, i) => { pn.classList.toggle('on', i === cur); pn.classList.toggle('past', i < cur); });
@@ -159,7 +154,7 @@
       const ws = $$('.w', panels[cur]); const n = Math.round(clamp(local) * ws.length);
       ws.forEach((w, i) => w.classList.toggle('lit', i < n));
     };
-    // progress = progress at last (re)start + wall-clock time since then, so slow frames never slow it down
+
     let from = 0, visible = false;
     const tickStory = () => {
       if (!playing) return;
@@ -171,12 +166,11 @@
     const pause = () => { playing = false; };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : pause(); }, { threshold: .55 }).observe(story);
     document.addEventListener('visibilitychange', () => document.hidden ? pause() : play());
-    // click a progress bar to jump to that stage
+
     bars.forEach((b, i) => b.parentElement.addEventListener('click', () => { pause(); prog = i / N + .001; upd(); play(); }));
     addEventListener('resize', upd); upd();
   }
 
-  /* ---------- statement beam ---------- */
   const st = $('[data-stmt]');
   if (st) {
     const upd = () => {
@@ -188,7 +182,6 @@
     addEventListener('scroll', upd, { passive: true }); upd();
   }
 
-  /* ---------- time on site ---------- */
   const num = $('[data-tos]');
   if (num) {
     let vis = false;

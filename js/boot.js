@@ -1,4 +1,4 @@
-/* Syrexio — boot: intro loader, start-at-top on reload, auto-scroll when idle */
+
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -8,7 +8,7 @@
   const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
   const reload = nav.type === 'reload';
 
-  /* ---------- start from the top on reload (anchor links from other pages still work) ---------- */
+  
   const toTop = () => {
     if (window.lenis) window.lenis.scrollTo(0, { immediate: true, force: true });
     window.scrollTo(0, 0);
@@ -18,7 +18,7 @@
     toTop();
   }
 
-  /* ---------- loader: hold the page until fonts and key images are ready ---------- */
+  
   let firstVisit = true;
   try { firstVisit = !sessionStorage.getItem('sx-seen'); sessionStorage.setItem('sx-seen', '1'); } catch {}
   const MIN = firstVisit && !reduce ? 900 : 0, MAX = 3500, t0 = performance.now();
@@ -58,17 +58,17 @@
   });
   window.sxReady = ready;
 
-  /* ---------- only animate decorative effects while they are on screen ---------- */
+  
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('inview', e.isIntersecting)), { rootMargin: '120px 0px' });
     document.querySelectorAll('.serif.grad, .marquee').forEach(el => io.observe(el));
   } else document.querySelectorAll('.serif.grad, .marquee').forEach(el => el.classList.add('inview'));
 
-  /* ---------- auto-scroll: starts once the headline entrance has finished, resumes 4s after the last interaction ---------- */
+  
   if (reduce) return;
   const mobile = matchMedia('(max-width: 768px)').matches;
-  const SPEED = mobile ? 90 : 120;               // px per second
-  const FIRST = 4200, AGAIN = 4000;   // FIRST waits out the hero headline (forward. settles ~3.7s)
+  const SPEED = mobile ? 90 : 120;
+  const FIRST = 4200, AGAIN = 4000;
   let fast = 1, running = false, raf = 0, timer = 0, pos = 0, last = 0, wrote = 0, ramp = 0, stopped = false;
   const max = () => document.documentElement.scrollHeight - innerHeight;
   const pill = document.createElement('button');
@@ -104,10 +104,10 @@
     if (!running) return;
     const dt = Math.min(.05, (t - last) / 1000); last = t;
     if (blocked()) { stop(); schedule(AGAIN); return; }
-    if (Math.abs(scrollY - wrote) > 4) { stop(); schedule(AGAIN); return; }   // something else moved the page
-    ramp = Math.min(1, ramp + dt / .9);                                       // ease in over ~1s
+    if (Math.abs(scrollY - wrote) > 4) { stop(); schedule(AGAIN); return; }
+    ramp = Math.min(1, ramp + dt / .9);
     const m = max();
-    // filler sections marked data-autoscroll-speed="2" glide past faster while they hold the middle of the screen (eased, no jolt)
+
     let want = 1;
     for (const el of document.querySelectorAll('[data-autoscroll-speed]')) {
       const r = el.getBoundingClientRect();
@@ -115,7 +115,7 @@
     }
     fast += (want - fast) * Math.min(1, dt * 2.5);
     let next = Math.min(m, pos + SPEED * fast * (inGallery() ? 3 : 1) * (ramp * ramp * (3 - 2 * ramp)) * dt);
-    // sections marked data-autoscroll-hold="true" (e.g. the self-playing story) stop the glide flush at their top until they release
+
     for (const el of document.querySelectorAll('[data-autoscroll-hold="true"]')) {
       const top = el.getBoundingClientRect().top + scrollY;
       if (pos <= top + 1 && next >= top) { next = top; ramp = 0; break; }
@@ -138,6 +138,6 @@
   ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => addEventListener(ev, interact, { passive: true, capture: true }));
   pill.addEventListener('click', () => { stop(); stopped = true; clearTimeout(timer); pill.remove(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else schedule(AGAIN); });
-  // landing on an anchor (e.g. contact.html#brief) means the visitor wants that spot: no auto-scroll on arrival
+
   ready.then(() => { if (!location.hash) schedule(FIRST); });
 })();

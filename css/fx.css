@@ -1,9 +1,6 @@
-/* =========================================================
-   Syrexio — fx: velocity type, decoding headings, stacking
-   process cards, hover-reveal services, curtain CTA
-   ========================================================= */
 
-/* ---------- velocity type ---------- */
+
+
 .vm{overflow:hidden;display:grid;gap:4px;padding:clamp(40px,6vw,80px) 0}
 .vm-row{display:flex;width:max-content;font-size:clamp(56px,10vw,150px);font-weight:600;letter-spacing:-.05em;line-height:1.05;white-space:nowrap;will-change:transform}
 .vm-row span{padding-right:.3em}
@@ -12,10 +9,10 @@
 .vm-row.rev i{-webkit-text-stroke:0;color:var(--mu2)}
 .vm-cap{text-align:center;font:500 12px/1 var(--f-m);letter-spacing:.2em;text-transform:uppercase;color:var(--mu2);margin-top:22px}
 
-/* ---------- decoding headings ---------- */
+
 [data-dec].dec-run{font-variant-ligatures:none}
 
-/* ---------- stacking process cards ---------- */
+
 .stack{display:grid;padding-bottom:6vh}
 .stk{position:sticky;top:calc(var(--hdr) + 30px + var(--i) * 18px);min-height:clamp(300px,42vh,380px);margin-bottom:20vh;border-radius:26px;border:1px solid var(--line2);padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;gap:12px;
   background:radial-gradient(80% 120% at 100% 0%,rgba(59,140,255,calc(.08 + var(--i) * .03)),transparent 60%),linear-gradient(180deg,var(--bg3),var(--bg2));
@@ -30,7 +27,7 @@
 .stk b strong{color:var(--tx);font-weight:500}
 [data-theme=light] .stk{box-shadow:0 -24px 50px -30px rgba(20,50,100,.35)}
 
-/* ---------- hover-reveal services ---------- */
+
 .hl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .hl a{display:grid;grid-template-columns:70px 1fr auto 28px;align-items:center;gap:20px;padding:28px 6px;border-bottom:1px solid var(--line);transition:padding .5s var(--ease),color .3s}
 .hl .n{font:500 13px/1 var(--f-m);color:var(--mu2)}
@@ -53,10 +50,10 @@
 @media (pointer:coarse){.hl-card{display:none}}
 @media (max-width:760px){.hl a{grid-template-columns:34px 1fr 22px;gap:12px;padding:22px 2px}.hl .m{display:none}}
 
-/* ---------- curtain CTA ---------- */
+
 .curtain{position:relative;height:220vh}
 .curtain>div{position:sticky;top:0;height:100vh;height:100svh}
-/* the closing panel leaves room for the footer, so the final screen shows everything from the eyebrow to the footer */
+
 .curtain>.ct-under{height:calc(100svh - var(--ftr-h,84px))}
 .ct-under{margin-top:-100vh;margin-top:-100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.8vh,26px);text-align:center;padding:0 24px;
   background:radial-gradient(60% 60% at 50% 60%,rgba(59,140,255,.22),transparent 70%)}

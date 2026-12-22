@@ -9,7 +9,7 @@ Inside pages and partials you can use:
   {{cases}}         case-study cards from _src/data/cases/*.json (renders nothing while there are none)
 Optional header keys: "css": ["hero2"], "js": ["hero2"] add css/<name>.css and js/<name>.js to that page.
 Case studies: each _src/data/cases/<slug>.json becomes case-<slug>.html using _src/case.html.
-Files starting with "_" are samples: built as noindex pages, never listed.
+Files starting with "_" are samples: never built.
 Run:  python _src/build.py
 """
 import json, re, pathlib, html as H
@@ -128,7 +128,7 @@ def testimonials_section():
         testimonials_section.warned = True
     cards = []
     for t in items:
-        ph = f'<img src="{esc(t["photo"])}" alt="" width="56" height="56" loading="lazy">' if t.get("photo") else f'<span class="tm-ini">{esc(t["name"][:1])}</span>'
+        ph = f'<img src="{esc(t["photo"])}" alt="{esc(t["name"])} logo" width="56" height="56" loading="lazy">' if t.get("photo") else f'<span class="tm-ini">{esc(t["name"][:1])}</span>'
         vid = f'<video src="{esc(t["video"])}" controls preload="none" playsinline></video>' if t.get("video") else ""
         cards.append(f'<figure class="card tm spot">{vid}<blockquote>{esc(t["quote"])}</blockquote><figcaption>{ph}<span><b>{esc(t["name"])}</b>{esc(t.get("role",""))}{", " + esc(t["company"]) if t.get("company") else ""}</span></figcaption></figure>')
     tm_next = ('<a class="card tm tm-next spot" href="contact.html#brief" data-cursor="Start">'
@@ -165,6 +165,8 @@ for page in sorted((SRC / "pages").glob("*.html")):
     meta.setdefault("path", page.name)
     PAGES.append((meta, body))
 for c in CASES:
+    if c["sample"]:
+        continue   # sample files are kept as a starting point only, never published
     PAGES.append(({"title": f'{c["title"]} · Case study · Syrexio', "desc": c.get("summary", ""), "nav": "work",
                    "path": f'case-{c["slug"]}.html', "noindex": c["sample"]}, case_body(c)))
 
@@ -263,6 +265,7 @@ for meta, body in PAGES:
     if nav:
         html = html.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"')
     html = bust(html)
+    html = re.sub(r"<!--(?!\[if).*?-->\s*", "", html, flags=re.S)
     (ROOT / path).write_text(html, encoding="utf-8")
     if not meta.get("noindex"):
         src = SRC / "pages" / path

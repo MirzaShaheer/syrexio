@@ -1,16 +1,13 @@
-/* =========================================================
-   Syrexio — site behaviour
-   ========================================================= */
+
 (() => {
   'use strict';
 
-  /* ---------- CONFIG: edit these before going live ---------- */
+  
   const CONFIG = {
     email: 'hello@syrexio.com',
-    // POST endpoint for leads (Formspree, Web3Forms, Basin, your own API...).
-    // Leave empty to fall back to opening the visitor's email app with the brief pre-filled.
+
     formEndpoint: '',
-    // Site scanner endpoint (server/audit-core.mjs; runs on Vercel, Netlify or `node server.mjs`).
+
     auditEndpoint: '/api/audit'
   };
 
@@ -18,9 +15,7 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- background: warp drive ----------
-     Stars stream toward the viewer; the mouse steers (fine pointers), scrolling speeds the ship up.
-     Each section brings one fly-by, alternating comet / nebula, never more than one on screen. */
+  
   (() => {
     const cv = document.createElement('canvas');
     cv.className = 'starfield'; cv.setAttribute('aria-hidden', 'true');
@@ -38,7 +33,7 @@
     };
     const glow = (x, y, r, col) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); };
 
-    // nebula sprite: built once, on first use
+
     let NEB = null;
     const buildNebula = () => {
       const S = 200, c = document.createElement('canvas'); c.width = c.height = S;
@@ -67,7 +62,7 @@
       g.putImageData(img, 0, 0); NEB = c;
     };
 
-    // one fly-by at a time, with a pause between them
+
     let fly = null, nextOk = 0;
     const launch = (type) => {
       const now = performance.now();
@@ -111,7 +106,7 @@
     const draw = (dt) => {
       ctx.clearRect(0, 0, W, H);
       mx += (tmx - mx) * Math.min(1, dt * 3); my += (tmy - my) * Math.min(1, dt * 3);
-      const target = reduce ? 0 : .12 + boost * .6;   // scrolling adds at most ~2.5x cruise speed
+      const target = reduce ? 0 : .12 + boost * .6;
       speed += (target - speed) * Math.min(1, dt * 1.2); boost *= Math.pow(.35, dt);
       const cx = W / 2 - mx * W * .08, cy = H / 2 - my * H * .08;
       drawFly(dt, cx, cy);
@@ -136,7 +131,7 @@
       document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); last = 0; if (!document.hidden) raf = requestAnimationFrame(loop); });
       if (steer) addEventListener('pointermove', (e) => { tmx = e.clientX / W * 2 - 1; tmy = e.clientY / H * 2 - 1; }, { passive: true });
       addEventListener('scroll', () => { boost = Math.min(.3, boost + Math.abs(scrollY - lastY) / 4000); lastY = scrollY; }, { passive: true });
-      // sections alternate comet / nebula; each fires when you arrive (retries briefly if another is still on screen)
+
       const secs = [...document.querySelectorAll('main > section, body > section')].filter(sc => sc.offsetHeight > 200);
       secs.forEach((sec, i) => {
         const type = i % 2 ? 'nebula' : 'comet'; let tries = 0, timer = 0;
@@ -155,7 +150,7 @@
     set(k,v){ try { sessionStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
 
-  /* ---------- toast ---------- */
+  
   const toast = (msg) => {
     let t = $('.toast');
     if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
@@ -163,7 +158,7 @@
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 4200);
   };
 
-  /* ---------- lead delivery ---------- */
+  
   async function sendLead(kind, data) {
     const payload = { kind, page: location.pathname, submittedAt: new Date().toISOString(), ...data };
     if (CONFIG.formEndpoint) {
@@ -182,18 +177,18 @@
   }
   const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
-  /* ---------- load, year ---------- */
+  
   (window.sxReady || Promise.resolve()).then(() => requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('loaded'), 60)));
   $$('form[data-nosubmit]').forEach(f => f.addEventListener('submit', e => e.preventDefault()));
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
-  /* ---------- header, progress, to-top, fab ---------- */
+  
   const hdr = $('.hdr'), prog = $('.progress'), totop = $('.totop'), fab = $('.fab');
   let lastY = 0, travel = 0;
   const onScroll = () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     hdr && hdr.classList.toggle('scrolled', y > 20);
-    // hide/show only after a clear run in one direction, so slow or auto scrolling (a few px per frame) can't flicker it
+
     const d = y - lastY;
     if (d && Math.sign(d) !== Math.sign(travel)) travel = 0;
     travel += d;
@@ -213,7 +208,7 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   totop && totop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
-  /* ---------- mobile menu ---------- */
+  
   const burger = $('.burger');
   if (burger) {
     const set = (open) => {
@@ -226,15 +221,15 @@
     addEventListener('keydown', e => e.key === 'Escape' && set(false));
   }
 
-  /* ---------- reveal ---------- */
+  
   const io = new IntersectionObserver((ents) => ents.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   $$('.rv').forEach(el => io.observe(el));
-  // stagger children
+
   $$('[data-stagger]').forEach(p => [...p.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--d', (i * 0.08) + 's'); io.observe(c); }));
 
-  /* ---------- counters ---------- */
+  
   const cio = new IntersectionObserver((ents) => ents.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target, to = +el.dataset.count, dur = reduce ? 0 : 1600, t0 = performance.now();
@@ -247,7 +242,7 @@
   }), { threshold: .5 });
   $$('[data-count]').forEach(el => cio.observe(el));
 
-  /* ---------- spotlight cards, magnetic buttons, cursor glow ---------- */
+  
   if (fine && !reduce) {
     $$('.spot').forEach(c => c.addEventListener('pointermove', e => {
       const r = c.getBoundingClientRect();
@@ -269,7 +264,7 @@
     (function loop(){ gx += (tx - gx) * .12; gy += (ty - gy) * .12; g.style.transform = `translate(${gx - 250}px,${gy - 250}px)`; requestAnimationFrame(loop); })();
   }
 
-  /* ---------- hero video: respect reduced motion / save data ---------- */
+  
   const hv = $('.hero-media video');
   if (hv) {
     const saveData = navigator.connection && navigator.connection.saveData;
@@ -279,7 +274,7 @@
     }
   }
 
-  /* ---------- terminal ---------- */
+  
   const term = $('[data-term]');
   if (term) {
     const lines = $$('.term-line', term);
@@ -287,7 +282,7 @@
     else lines.forEach((l, i) => setTimeout(() => l.classList.add('on'), 700 + i * 520));
   }
 
-  /* ---------- services explorer ---------- */
+  
   $$('[data-svx]').forEach(root => {
     const items = $$('.svx-item', root), panes = $$('.svx-pane', root);
     const show = (i) => {
@@ -311,7 +306,7 @@
     show(0);
   });
 
-  /* ---------- process line ---------- */
+  
   const proc = $('[data-proc]');
   if (proc) {
     const steps = $$('.step', proc), line = $('.proc-line', proc);
@@ -324,7 +319,7 @@
     addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
   }
 
-  /* ---------- manifesto word lighting ---------- */
+  
   const man = $('[data-manifesto]');
   if (man) {
     const words = man.textContent.trim().split(/\s+/);
@@ -339,13 +334,13 @@
     addEventListener('scroll', upd, { passive: true }); upd();
   }
 
-  /* ---------- FAQ: one open at a time ---------- */
+  
   $$('.faq-list').forEach(list => {
     const ds = $$('details', list);
     ds.forEach(d => d.addEventListener('toggle', () => { if (d.open) ds.forEach(o => o !== d && (o.open = false)); }));
   });
 
-  /* ---------- free site scan (own engine at /api/audit) ---------- */
+  
   $$('[data-audit]').forEach(root => {
     const form = $('.audit-form', root), input = $('input', form), log = $('.audit-log', root);
     const rings = $$('.audit-out .ring', root), status = $('[data-audit-status]', root);
@@ -454,7 +449,7 @@
     });
   });
 
-  /* ---------- project scoper ---------- */
+  
   const est = $('[data-est]');
   if (est) {
     const BASE = { website: 2, webapp: 4, mobile: 5, saas: 5, ai: 2 };
@@ -500,7 +495,7 @@
     });
   }
 
-  /* ---------- multi-step brief ---------- */
+  
   function applyScope() {
     const s = store.get('syx-scope'); const f = $('[data-brief]'); if (!s || !f) return;
     const ta = $('textarea[name=details]', f);
@@ -540,7 +535,7 @@
       e.preventDefault();
       if (!validate(cur)) return;
       if (cur < steps.length - 1) { show(cur + 1); return; }
-      if ($('.hp input', brief).value) return; // bot
+      if ($('.hp input', brief).value) return;
       const fd = new FormData(brief);
       const data = {
         Name: fd.get('name'), Email: fd.get('email'), Company: fd.get('company'), Phone: fd.get('phone'),
@@ -564,7 +559,7 @@
     show(0);
   }
 
-  /* ---------- newsletter ---------- */
+  
   $$('[data-news]').forEach(f => f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const i = $('input', f), ok = f.nextElementSibling;

@@ -1,4 +1,4 @@
-/* Syrexio — fx: velocity type, decoding headings, stacking cards, hover-reveal services, curtain CTA */
+
 (() => {
   'use strict';
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -10,7 +10,7 @@
     io.observe(el); return io;
   };
 
-  /* ---------- velocity type: speeds up and leans with scroll speed ---------- */
+  
   $$('[data-vm]').forEach(vm => {
     const rows = $$('.vm-row', vm), off = rows.map(() => 0);
     let on = false, vel = 0, lastY = scrollY, lastT = 0;
@@ -31,7 +31,7 @@
     seen(vm, v => { const was = on; on = v; if (on && !was) { lastT = 0; lastY = scrollY; requestAnimationFrame(tick); } }, { rootMargin: '100px 0px' });
   });
 
-  /* ---------- decoding headings: section titles resolve out of code characters ---------- */
+  
   if (!reduce) {
     const GLYPHS = '!<>-_/[]{}=+*^?#01ABCDEFX';
     const decode = (el) => {
@@ -68,7 +68,7 @@
     });
   }
 
-  /* ---------- stacking process cards: covered cards shrink and dim ---------- */
+  
   const stks = $$('.stk');
   const stack = () => {
     for (let i = 0; i < stks.length - 1; i++) {
@@ -79,10 +79,10 @@
     }
   };
 
-  /* ---------- hover-reveal services list ---------- */
+  
   const hl = $('[data-hl]'), card = $('.hl-card');
   if (hl && card && fine) {
-    document.body.appendChild(card);   // a transformed ancestor would otherwise trap position:fixed
+    document.body.appendChild(card);
     let x = 0, y = 0, cx = 0, cy = 0, px = 0, run = false;
     const follow = () => {
       cx += (x - cx) * .14; cy += (y - cy) * .14; px += (x - px) * .2;
@@ -100,7 +100,7 @@
     addEventListener('scroll', () => { if (!hl.matches(':hover')) hide(); }, { passive: true });
   }
 
-  /* ---------- curtain CTA + magnetic button ---------- */
+  
   const cu = $('[data-curtain]');
   const curtain = () => {
     if (!cu || reduce) return;
@@ -116,7 +116,7 @@
     mag.addEventListener('pointerleave', () => { mag.style.transform = ''; mag.firstElementChild.style.transform = ''; });
   }
 
-  // footer height feeds the closing panel's size (css: --ftr-h)
+
   const ftr = $('.ftr');
   const ftrH = () => { if (ftr) document.documentElement.style.setProperty('--ftr-h', ftr.offsetHeight + 'px'); };
   ftrH(); addEventListener('resize', ftrH);

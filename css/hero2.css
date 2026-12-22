@@ -1,6 +1,4 @@
-/* =========================================================
-   Hero v2 — particle emblem, pinned story, time-on-site
-   ========================================================= */
+
 .h2{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--hdr) + 30px) 0 0;overflow:hidden;isolation:isolate}
 .h2-glow{position:absolute;left:50%;top:46%;width:min(1100px,120vw);aspect-ratio:1.6;transform:translate(-50%,-50%);z-index:-2;pointer-events:none;
   background:radial-gradient(closest-side,rgba(59,140,255,.26),rgba(20,88,200,.10) 45%,transparent 72%);filter:blur(10px)}
@@ -10,14 +8,14 @@
 .h2-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid var(--line2);background:rgba(8,17,27,.55);backdrop-filter:blur(10px);font-family:var(--f-m);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
 .h2-pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(94,230,168,.14);animation:pulse 1.8s infinite}
 .h2-title{margin:30px 0 0;font-size:clamp(48px,8.2vw,128px);line-height:.94;letter-spacing:-.055em;font-weight:600}
-/* constellation trace: each line draws on as a thin glowing outline, then fills solid */
+
 .h2-title .l1,.h2-title .l2{display:block}
 .h2-title .l1,.h2-title .tr{color:transparent;-webkit-text-stroke:1.2px rgba(170,200,255,.75);clip-path:inset(-20% 100% -20% 0);
   transition:clip-path 1.3s cubic-bezier(.65,0,.35,1) .15s,color .9s var(--ease) 1.2s,-webkit-text-stroke-color .9s 1.2s}
 .h2-title .tr{display:inline-block;transition-delay:.4s,1.45s,1.45s;text-shadow:0 0 30px rgba(143,180,255,.25)}
 .loaded .h2-title .l1{clip-path:inset(-20% -5% -20% -5%);color:#f3f7ff;-webkit-text-stroke-color:transparent}
 .loaded .h2-title .tr{clip-path:inset(-20% -5% -20% -5%);color:#c7d3f7;-webkit-text-stroke-color:transparent}
-/* fast-forward: "forward." streaks in from the left with speed lines and ghost frames, overshoots, settles */
+
 .h2-title .ff{display:inline-block;position:relative;opacity:0}
 .loaded .h2-title .ff{animation:ff-in .8s cubic-bezier(.2,.9,.25,1) 1.8s both,ff-shine 1.4s ease-out 2.25s both}
 @keyframes ff-shine{0%{filter:none}15%{filter:brightness(1.9) drop-shadow(0 0 18px rgba(200,170,255,.9)) drop-shadow(0 0 40px rgba(110,240,255,.6))}100%{filter:none}}
@@ -30,7 +28,7 @@
   background:linear-gradient(90deg,transparent,rgba(110,240,255,.9) 70%,#fff);
   -webkit-mask:repeating-linear-gradient(180deg,#000 0 2px,transparent 2px 9px,#000 9px 10px,transparent 10px 19px);mask:repeating-linear-gradient(180deg,#000 0 2px,transparent 2px 9px,#000 9px 10px,transparent 10px 19px)}
 .loaded .h2-title .ff::before{animation:ff-lines .9s cubic-bezier(.3,.7,.3,1) 1.75s both}
-/* landing flare: a burst of light behind the word the moment it settles */
+
 .h2-title .ff::after{content:"";position:absolute;left:-15%;right:-15%;top:-30%;bottom:-30%;z-index:-1;pointer-events:none;opacity:0;border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(154,107,255,.5) 35%,rgba(110,240,255,.2) 62%,transparent);filter:blur(8px)}
 .loaded .h2-title .ff::after{animation:ff-flare 1.3s cubic-bezier(.2,.8,.3,1) 2.25s both}
@@ -43,9 +41,9 @@
   100%{opacity:1;transform:none;filter:none}}
 @keyframes ff-ghost{0%{opacity:0;transform:translateX(var(--gx,-1.8em))}25%{opacity:.55}100%{opacity:0;transform:translateX(0)}}
 @keyframes ff-lines{0%{opacity:0;transform:translateX(-1.2em) scaleX(.2)}30%{opacity:1;transform:translateX(0) scaleX(1)}100%{opacity:0;transform:translateX(.6em) scaleX(.3)}}
-/* the headline's glow would paint over the gradient fill of the accent word */
+
 .h2-title .serif.grad{text-shadow:none}
-/* soft haze behind the intro line so particles don't run through the words */
+
 .h2-sub{position:relative}
 .h2-sub::before{content:"";position:absolute;inset:-22px -48px;z-index:-1;pointer-events:none;border-radius:50%;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 85%,transparent) 55%,transparent)}
@@ -64,7 +62,7 @@
 .h2-scroll::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,var(--mu2),transparent);animation:scrollcue 2.2s var(--ease) infinite}
 @keyframes scrollcue{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 
-/* ---------- pinned story ---------- */
+
 .story{position:relative;height:100svh;min-height:640px}
 .story-pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(64px,8vw,140px);width:min(var(--max),100% - 48px);margin:0 auto}
 .story{--sc:#6ef0ff}
@@ -109,14 +107,14 @@
 .story-bar i{flex:1;height:2px;background:var(--line2);border-radius:2px;overflow:hidden;position:relative}
 .story-bar i b{position:absolute;inset:0;background:linear-gradient(90deg,#6ef0ff,#9a6bff,#ff7ae0);background-size:400% 100%;transform:scaleX(0);transform-origin:left}
 
-/* ---------- statement ---------- */
+
 .stmt{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
 .stmt h2{font-size:clamp(44px,8vw,120px);letter-spacing:-.055em;line-height:.95;position:relative;z-index:1}
 .stmt h2 span{color:#7d8aa3}
 .stmt .beam{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:scaleX(var(--b,0));opacity:.8;box-shadow:0 0 20px var(--accent)}
 .stmt .orb{position:absolute;top:50%;left:calc(var(--x,0) * 100%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 20px 6px var(--accent),0 0 60px 20px rgba(59,140,255,.4)}
 
-/* ---------- time on site ---------- */
+
 .tos{padding:clamp(90px,12vw,160px) 0;text-align:center;position:relative;overflow:hidden}
 .tos::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:radial-gradient(rgba(143,208,255,.5) 1px,transparent 1.4px);background-size:34px 34px;mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000,transparent 75%)}
 .tos h2{font-size:clamp(36px,5.6vw,84px);letter-spacing:-.045em;line-height:1.02;max-width:1100px;margin:0 auto}
@@ -149,7 +147,7 @@
 
 @media (pointer:coarse){.h2-hint{display:none}}
 
-/* viewport fit: hero content scales with screen height so it never spills past the first screen */
+
 .h2{padding-top:calc(var(--hdr) + 2vh)}
 .h2-title{font-size:clamp(44px,min(8.2vw,12.5vh),128px);margin-top:clamp(16px,3vh,30px)}
 .h2-sub{margin-top:clamp(14px,2.8vh,30px)}
@@ -157,7 +155,7 @@
 .h2-hint{margin-top:clamp(8px,1.6vh,18px)}
 .h2-logos{margin-top:clamp(20px,5vh,90px);padding-bottom:clamp(12px,2.4vh,26px)}
 .h2-logos p{margin-bottom:clamp(8px,1.8vh,20px)}
-/* story auto-plays (js), so the section is one screen tall; progress bars are clickable */
+
 .story-bar i{cursor:pointer;overflow:visible}
 .story-bar i::after{content:"";position:absolute;inset:-10px 0}
 .story-bar i b{border-radius:2px}
