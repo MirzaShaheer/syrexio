@@ -16,7 +16,9 @@
     const ind = root.querySelector('.pf-ind');
     const count = root.querySelector('[data-pf-count]');
     const bar = root.querySelector('.pf-filters');
-    let shown = cards.length, raf = 0;
+    const more = root.querySelector('.pf-more'), moreBtn = root.querySelector('[data-pf-more]');
+    const phone = matchMedia('(max-width: 760px)'), LIMIT = 6;
+    let shown = cards.length, raf = 0, cur = 'all', expanded = false;
 
     const place = () => {
       const b = btns.find(x => x.getAttribute('aria-pressed') === 'true');
@@ -37,25 +39,33 @@
       raf = requestAnimationFrame(step);
     };
 
-    const apply = f => {
+    const apply = (f, onlyNew) => {
+      cur = f;
       btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
       place();
-      let n = 0;
+      const cap = phone.matches && f === 'all' && !expanded ? LIMIT : Infinity;
+      let n = 0, d = 0;
+      const fresh = [];
       cards.forEach(c => {
-        const on = f === 'all' || c.dataset.cat === f;
-        c.classList.remove('in');
+        const match = f === 'all' || c.dataset.cat === f, on = match && n < cap, was = !c.classList.contains('out');
+        if (match) n++;
+        if (!onlyNew) c.classList.remove('in');
         c.classList.toggle('out', !on);
-        if (on) { c.style.setProperty('--d', Math.min(n, 8)); n++; }
+        if (on && (!onlyNew || !was)) { c.style.setProperty('--d', Math.min(d++, 8)); fresh.push(c); }
       });
+      if (more) more.hidden = !(cap < n);
       void root.offsetWidth;
-      cards.forEach(c => { if (!c.classList.contains('out')) c.classList.add('in'); });
+      fresh.forEach(c => c.classList.add('in'));
       tick(n);
       window.lenis && window.lenis.resize && window.lenis.resize();
       const b = btns.find(x => x.dataset.f === f);
-      if (b && bar.scrollWidth > bar.clientWidth) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      if (!onlyNew && b && bar.scrollWidth > bar.clientWidth) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
     };
 
     btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.f)));
+    moreBtn && moreBtn.addEventListener('click', () => { expanded = true; apply(cur, true); });
+    phone.addEventListener('change', () => apply(cur, true));
+    apply('all', true);
     place();
     addEventListener('resize', place);
     document.fonts && document.fonts.ready.then(place);

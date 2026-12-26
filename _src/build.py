@@ -114,6 +114,7 @@ def portfolio_section(limit=0):
             f'<div class="pf-total rv" aria-live="polite"><b data-pf-count>{total}</b><span>/ {total} projects</span></div></div>'
             f'<div class="pf-filters" role="group" aria-label="Filter projects">{"".join(btns)}<i class="pf-ind" aria-hidden="true"></i></div>'
             f'<div class="pf-grid">{cards}</div>'
+            f'<div class="pf-more" hidden><button type="button" class="btn btn-g" data-pf-more>Show all {total} projects</button></div>'
             '<p class="pf-note">Concept redesigns are self-initiated studies of real brands, built to show what we would do. They are not commissioned by those companies.</p>'
             '</div></section>')
 

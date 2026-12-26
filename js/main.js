@@ -29,7 +29,7 @@
       dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       f = Math.min(W, H) * .55;
-      stars = Array.from({ length: Math.round(Math.min(W < 760 ? 500 : 1100, W * H / 1500)) }, () => spawn(true));
+      stars = Array.from({ length: Math.round(Math.min(W < 760 ? 340 : 1100, W * H / 1500)) }, () => spawn(true));
     };
     const glow = (x, y, r, col) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); };
 
@@ -123,7 +123,11 @@
       }
       ctx.globalCompositeOperation = 'source-over';
     };
-    const loop = (t) => { const dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t; draw(dt); raf = requestAnimationFrame(loop); };
+    const lite = innerWidth < 760 || matchMedia('(pointer: coarse)').matches;
+    const loop = (t) => {
+      if (lite && last && t - last < 30) { raf = requestAnimationFrame(loop); return; }
+      const dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t; draw(dt); raf = requestAnimationFrame(loop);
+    };
     make();
     if (reduce) { draw(.016); }
     else {
@@ -197,14 +201,15 @@
       else if (travel > 24) hdr.classList.add('hide');
     }
     lastY = y;
-    if (prog) prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    if (prog) prog.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
     totop && totop.classList.toggle('on', y > 900);
-    if (fab) {
-      const brief = $('#brief');
-      const nearBrief = brief && brief.getBoundingClientRect().top < innerHeight && brief.getBoundingClientRect().bottom > 0;
-      fab.classList.toggle('on', y > 600 && !nearBrief);
-    }
+    fab && fab.classList.toggle('on', y > 600 && !ctaSeen.size && !onContact);
   };
+  const ctaSeen = new Set(), onContact = !!$('[data-nav="contact"][aria-current]');
+  if (fab && 'IntersectionObserver' in window) {
+    const cio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? ctaSeen.add(e.target) : ctaSeen.delete(e.target)); onScroll(); });
+    $$('#brief, .curtain .ct-under, .ftr').forEach(el => cio.observe(el));
+  }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   totop && totop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 

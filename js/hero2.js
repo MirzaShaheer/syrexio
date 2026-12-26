@@ -19,8 +19,14 @@
       dpr = Math.min(2, devicePixelRatio || 1);
       W = hero.clientWidth; H = hero.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr;
-      cx = W / 2; cy = H * (mobile ? .42 : .45);
-      size = Math.min(H * 1.02, W * (mobile ? 1.05 : .7));
+      cx = W / 2; cy = H * .45;
+      size = Math.min(H * 1.02, W * .7);
+      if (mobile) {
+        const top = $('.h2-inner', hero).offsetTop, hd = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 76;
+        const room = Math.max(0, top - hd);
+        size = Math.min(W * .94, Math.max(room * 1.08, W * .62));
+        cy = hd + Math.max(room, size * .8) / 2;
+      }
     };
 
     const sample = () => {
@@ -109,6 +115,7 @@
     addEventListener('resize', () => { resize(); });
     new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(frame); }).observe(hero);
     img.onload = () => { resize(); build(); requestAnimationFrame(frame); };
+    document.fonts && document.fonts.ready.then(() => { if (W) resize(); });
   }
 
   const story = $('[data-story]');
@@ -127,12 +134,11 @@
 
     const STEP = 2.2;
 
-    const holds = innerWidth > 1100 && !reduce;
+    const holds = !reduce;
     if (holds) story.dataset.autoscrollHold = 'true';
     const release = () => setTimeout(() => { story.dataset.autoscrollHold = 'false'; }, 700);
     let prog = 0, playing = false, lastT = 0;
     const upd = () => {
-      if (innerWidth <= 1100) { segs.forEach(s => { s.setAttribute('stroke-dasharray', SEG + ' 100'); s.classList.remove('off'); }); if (tip) tip.classList.add('off'); $$('.w', story).forEach(w => w.classList.add('lit')); nodes.forEach(n => n.classList.add('on')); lbls.forEach(l => l.classList.add('on')); return; }
       let p = reduce ? Math.min(1, Math.ceil(prog * N - 1e-6) / N) : prog;
       const cur = Math.min(N - 1, Math.floor(p * N));
 
@@ -168,6 +174,17 @@
     document.addEventListener('visibilitychange', () => document.hidden ? pause() : play());
 
     bars.forEach((b, i) => b.parentElement.addEventListener('click', () => { pause(); prog = i / N + .001; upd(); play(); }));
+    const pnl = $('.panels', story);
+    let tx = 0, ty = 0;
+    pnl && pnl.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    pnl && pnl.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      const at = Math.min(N - 1, Math.floor(prog * N));
+      const to = Math.max(0, Math.min(N - 1, at + (dx < 0 ? 1 : -1)));
+      if (to === at) return;
+      pause(); prog = to / N + .001; upd(); play();
+    }, { passive: true });
     addEventListener('resize', upd); upd();
   }
 

@@ -61,8 +61,8 @@
   
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('inview', e.isIntersecting)), { rootMargin: '120px 0px' });
-    document.querySelectorAll('.serif.grad, .marquee').forEach(el => io.observe(el));
-  } else document.querySelectorAll('.serif.grad, .marquee').forEach(el => el.classList.add('inview'));
+    document.querySelectorAll('.serif.grad, .marquee, .audit-stage').forEach(el => io.observe(el));
+  } else document.querySelectorAll('.serif.grad, .marquee, .audit-stage').forEach(el => el.classList.add('inview'));
 
   
   if (reduce) return;
